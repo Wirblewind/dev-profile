@@ -19,6 +19,11 @@ public class OAuth2LoginSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+//                .authorizeHttpRequests(authorizeHttpRequests ->
+//                        authorizeHttpRequests
+//                                .anyRequest()
+//                                .authenticated()
+//                )
                 .oauth2Login(oauth2 -> oauth2
                         .successHandler(oAuthSuccessHandler)
                 );
