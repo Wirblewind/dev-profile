@@ -2,6 +2,16 @@ spring:
   application:
     name: backend
 
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
   security:
     oauth2:
       client:
@@ -15,3 +25,10 @@ logging:
     org:
       springframework:
         security: DEBUG
+      hibernate:
+        orm:
+          jdbc:
+            bind: TRACE
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:4200}

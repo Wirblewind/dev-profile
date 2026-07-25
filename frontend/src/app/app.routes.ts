@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { AuthorizedComponent } from './features/login/authorized.component';
 import { HomeComponent } from './features/home/home.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
 
 export const routes: Routes = [
     {
@@ -13,7 +13,7 @@ export const routes: Routes = [
         component: HomeComponent
     },
     {
-        path: 'authorized',
-        component: AuthorizedComponent
+        path: 'dashboard',
+        component: DashboardComponent
     }
 ];
