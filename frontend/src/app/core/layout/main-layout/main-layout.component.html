@@ -1,0 +1,13 @@
+<div class="min-h-screen bg-base-200">
+
+  <app-navbar></app-navbar>
+
+  <main class="container mx-auto p-6">
+    <router-outlet></router-outlet>
+  </main>
+
+  @if (loadingService.loading()) {
+    <app-spinner [message]="loadingService.loadingMessage()" />
+  }
+
+</div>

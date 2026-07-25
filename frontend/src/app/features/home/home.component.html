@@ -1,3 +1,5 @@
-<h1>Dev Profile</h1>
-
-<a href="http://localhost:8080/login">Login</a>
+@if (user(); as user) {
+  <h2>Welcome back, {{ user.login }}!</h2>
+} @else {
+  <h2>Welcome to DevProfile! Login to proceed!</h2>
+}
