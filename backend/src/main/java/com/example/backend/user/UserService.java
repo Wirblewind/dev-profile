@@ -16,7 +16,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public User createOrUpdateFromGithub(OAuth2User oAuth2User) {
+    public User createOrUpdateFromGithub(OAuth2User oAuth2User, String githubAccessToken) {
         Map<String, Object> attributes = oAuth2User.getAttributes();
         long githubId = ((Number) attributes.get("id")).longValue();
 
@@ -27,6 +27,7 @@ public class UserService {
         user.setGithubId(githubId);
         user.setLogin((String) attributes.get("login"));
         user.setAvatarUrl((String) attributes.get("avatar_url"));
+        user.setGithubAccessToken(githubAccessToken);
         user.setName((String) attributes.get("name"));
         user.setCompany((String) attributes.get("company"));
         user.setLocation((String) attributes.get("location"));

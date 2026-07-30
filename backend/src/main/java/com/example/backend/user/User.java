@@ -20,6 +20,8 @@ public class User {
 
     private String avatarUrl;
 
+    private String githubAccessToken;
+
     private String name;
     private String company;
     private String location;
@@ -62,6 +64,14 @@ public class User {
 
     public void setAvatarUrl(String avatarUrl) {
         this.avatarUrl = avatarUrl;
+    }
+
+    public String getGithubAccessToken() {
+        return githubAccessToken;
+    }
+
+    public void setGithubAccessToken(String githubAccessToken) {
+        this.githubAccessToken = githubAccessToken;
     }
 
     public String getName() {

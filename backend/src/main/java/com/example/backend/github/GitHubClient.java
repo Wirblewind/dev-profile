@@ -26,9 +26,7 @@ public class GitHubClient {
                 .build();
     }
 
-    public List<GitHubRepositoryResponse> getRepositories(
-            String accessToken
-    ) {
+    public List<GitHubRepositoryResponse> getRepositories(String accessToken) {
         List<GitHubRepositoryResponse> repositories = restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/user/repos")

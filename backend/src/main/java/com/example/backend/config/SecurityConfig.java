@@ -28,7 +28,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/users/me").authenticated()
+                        .requestMatchers("/users/me", "/users/me/**").authenticated()
                         .anyRequest().permitAll()
                 )
                 .logout(logout -> logout
