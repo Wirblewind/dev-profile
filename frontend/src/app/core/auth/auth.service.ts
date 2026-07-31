@@ -2,7 +2,6 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { catchError, Observable, of, tap, throwError } from 'rxjs';
 import { User } from './user.model';
-import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -16,16 +15,16 @@ export class AuthService {
   private initializedSignal = signal(false);
   public initialized = this.initializedSignal.asReadonly();
 
-  public http = inject(HttpClient);
-  public router = inject(Router);
+  private readonly http = inject(HttpClient);
+  // private readonly router = inject(Router);
 
-  public loadUser(): any {
-    return this.http.get<any>(`${environment.apiUrl}/users/me`, { withCredentials: true })
+  public loadUser(): Observable<User | null> {
+    return this.http.get<User>(`${environment.apiUrl}/users/me`, { withCredentials: true })
       .pipe(
         tap(user => {
           this.userSignal.set(user);
           this.initializedSignal.set(true);
-          this.router.navigate(["/home"]);
+          // this.router.navigate(["/home"]);
         }),
         catchError(error => {
           if (error.status === 401) {
@@ -40,11 +39,11 @@ export class AuthService {
   }
 
   public logout(): Observable<void> {
-    return this.http.post<any>(`${environment.apiUrl}/auth/logout`, {}, { withCredentials: true })
+    return this.http.post<void>(`${environment.apiUrl}/auth/logout`, {}, { withCredentials: true })
       .pipe(
-        tap(user => {
+        tap(() => {
           this.userSignal.set(null);
-          this.router.navigate(["/home"]);
+          // this.router.navigate(["/home"]);
         })
       );
   }
