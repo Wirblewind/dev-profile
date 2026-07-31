@@ -1,0 +1,30 @@
+<div
+  class="alert mb-6"
+  [class.alert-success]="variant() === 'success'"
+  [class.alert-error]="variant() === 'error'"
+  [class.alert-info]="variant() === 'info'"
+  [class.alert-warning]="variant() === 'warning'"
+  [attr.role]="variant() === 'error' ? 'alert' : 'status'"
+  [attr.aria-live]="variant() === 'error' ? 'assertive' : 'polite'"
+>
+  <span class="min-w-0">
+    {{ message() }}
+  </span>
+
+  <div class="ml-auto flex shrink-0 items-center gap-2">
+    @if (actionLabel()) {
+      <button type="button" class="btn btn-sm" (click)="action.emit()">
+        {{ actionLabel() }}
+      </button>
+    }
+
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm btn-circle"
+      [attr.aria-label]="dismissLabel()"
+      (click)="dismissed.emit()"
+    >
+      ✕
+    </button>
+  </div>
+</div>

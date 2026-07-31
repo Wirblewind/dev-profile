@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -46,7 +47,10 @@ public class RepositorySyncService {
 
             if (existingRepository.isPresent()) {
                 repository = existingRepository.get();
-                updatedRepositories++;
+
+                if (hasRepositoryChanged(repository, githubRepository)) {
+                    updatedRepositories++;
+                }
             } else {
                 repository = new Repository();
                 repository.setGithubId(githubRepository.id());
@@ -84,6 +88,22 @@ public class RepositorySyncService {
         repository.setGithubUpdatedAt(githubRepository.updatedAt());
         repository.setGithubPushedAt(githubRepository.pushedAt());
         repository.setLastSyncedAt(synchronizedAt);
+    }
+
+    private boolean hasRepositoryChanged(Repository repository, GitHubRepositoryResponse githubRepository) {
+        return !Objects.equals(repository.getName(), githubRepository.name())
+                || !Objects.equals(repository.getFullName(), githubRepository.fullName())
+                || !Objects.equals(repository.getDescription(), githubRepository.description())
+                || !Objects.equals(repository.getHtmlUrl(), githubRepository.htmlUrl())
+                || !Objects.equals(repository.getPrimaryLanguage(), githubRepository.language())
+                || !Objects.equals(repository.getStars(), githubRepository.stars())
+                || !Objects.equals(repository.getForks(), githubRepository.forks())
+                || repository.isFork() != githubRepository.fork()
+                || repository.isPrivateRepository() != githubRepository.privateRepository()
+                || repository.isArchived() != githubRepository.archived()
+                || !Objects.equals(repository.getGithubCreatedAt(), githubRepository.createdAt())
+                || !Objects.equals(repository.getGithubUpdatedAt(), githubRepository.updatedAt())
+                || !Objects.equals(repository.getGithubPushedAt(), githubRepository.pushedAt());
     }
 }
 

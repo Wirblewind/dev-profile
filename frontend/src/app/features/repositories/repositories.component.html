@@ -4,16 +4,35 @@
       GitHub repositories
     </p>
 
-    <div class="mt-2 flex flex-wrap items-center gap-3">
-      <h1 class="text-3xl font-bold">
-        Repositories
-      </h1>
+    <div class="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-3xl font-bold">
+          Repositories
+        </h1>
 
-      @if (!loading() && !errorMessage()) {
-        <span class="badge badge-primary badge-outline badge-lg">
-          {{ repositories().length }}
-          {{ repositories().length === 1 ? 'repository' : 'repositories' }}
-        </span>
+        @if (!loading() && !errorMessage()) {
+          <span class="badge badge-primary badge-outline badge-lg">
+            {{ repositories().length }}
+            {{ repositories().length === 1 ? 'repository' : 'repositories' }}
+          </span>
+        }
+      </div>
+
+      @if (isLoggedIn()) {
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="syncing() || loading()"
+          [attr.aria-busy]="syncing()"
+          (click)="synchronizeRepositories()"
+        >
+          @if (syncing()) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Synchronizing...
+          } @else {
+            Sync repositories
+          }
+        </button>
       }
     </div>
 
@@ -21,6 +40,26 @@
       View the repositories synchronized from your GitHub account.
     </p>
   </header>
+
+  @if (syncMessage(); as message) {
+    <app-dismissible-alert
+      variant="success"
+      [message]="message"
+      dismissLabel="Dismiss synchronization result"
+      (dismissed)="dismissSyncMessage()"
+    ></app-dismissible-alert>
+  }
+
+  @if (syncErrorMessage(); as message) {
+    <app-dismissible-alert
+      variant="error"
+      [message]="message"
+      actionLabel="Try again"
+      dismissLabel="Dismiss synchronization error"
+      (action)="synchronizeRepositories()"
+      (dismissed)="dismissSyncErrorMessage()"
+    ></app-dismissible-alert>
+  }
 
   @if (loading()) {
     <section class="flex min-h-64 items-center justify-center">
