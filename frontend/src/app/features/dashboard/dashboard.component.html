@@ -1,1 +1,106 @@
-<h1>Dashboard</h1>
+<main class="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
+  <header class="mb-8">
+    <p class="text-sm font-semibold uppercase tracking-wider text-primary">
+      Developer overview
+    </p>
+
+    <h1 class="mt-2 text-3xl font-bold">
+      Dashboard
+    </h1>
+
+    <p class="mt-3 max-w-2xl text-base-content/70">
+      An overview of your synchronized GitHub repositories.
+    </p>
+  </header>
+
+  @if (loading()) {
+    <section class="flex min-h-64 items-center justify-center">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+    </section>
+  } @else if (errorMessage()) {
+    <div role="alert" class="alert alert-error">
+      <span>{{ errorMessage() }}</span>
+
+      <button type="button" class="btn btn-sm" (click)="loadDashboard()">
+        Try again
+      </button>
+    </div>
+  } @else if (dashboard(); as dashboardData) {
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <article class="stats border border-base-300 bg-base-100 shadow-sm">
+        <div class="stat">
+          <div class="stat-title">
+            Repositories
+          </div>
+
+          <div class="stat-value text-primary">
+            {{ dashboardData.repositoryCount }}
+          </div>
+
+          <div class="stat-desc">
+            Synchronized repositories
+          </div>
+        </div>
+      </article>
+
+      <article class="stats border border-base-300 bg-base-100 shadow-sm">
+        <div class="stat">
+          <div class="stat-title">
+            Stars
+          </div>
+
+          <div class="stat-value text-secondary">
+            {{ dashboardData.totalStars }}
+          </div>
+
+          <div class="stat-desc">
+            Across all repositories
+          </div>
+        </div>
+      </article>
+
+      <article class="stats border border-base-300 bg-base-100 shadow-sm">
+        <div class="stat">
+          <div class="stat-title">
+            Forks
+          </div>
+
+          <div class="stat-value text-accent">
+            {{ dashboardData.totalForks }}
+          </div>
+
+          <div class="stat-desc">
+            Across all repositories
+          </div>
+        </div>
+      </article>
+
+      <article class="stats border border-base-300 bg-base-100 shadow-sm">
+        <div class="stat">
+          <div class="stat-title">
+            Top language
+          </div>
+
+          @if (topLanguage(); as language) {
+            <div class="stat-value text-2xl">
+              {{ language.language }}
+            </div>
+
+            <div class="stat-desc">
+              Used by {{ language.repositoryCount }}
+              {{ language.repositoryCount === 1 ? 'repository' : 'repositories' }}
+            </div>
+          } @else {
+            <div class="stat-value text-2xl">
+              —
+            </div>
+
+            <div class="stat-desc">
+              No language data available
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</main>
