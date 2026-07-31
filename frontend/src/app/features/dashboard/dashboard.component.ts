@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 
 import { DashboardSummary } from './dashboard.model';
@@ -24,7 +24,6 @@ export class DashboardComponent implements OnInit {
   private readonly errorMessageSignal = signal<string | null>(null);
   public readonly errorMessage = this.errorMessageSignal.asReadonly();
 
-  public readonly topLanguage = computed(() => this.dashboard()?.topLanguages[0] ?? null);
 
   public ngOnInit(): void {
     this.loadDashboard();
