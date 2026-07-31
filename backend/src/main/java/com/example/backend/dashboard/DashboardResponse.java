@@ -6,6 +6,7 @@ public record DashboardResponse(
         long repositoryCount,
         long totalStars,
         long totalForks,
-        List<LanguageSummary> topLanguages
+        List<LanguageSummary> topLanguages,
+        List<RecentRepositorySummary> recentRepositories
 ) {
 }

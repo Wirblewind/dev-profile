@@ -3,10 +3,11 @@ import { finalize } from 'rxjs';
 
 import { DashboardSummary } from './dashboard.model';
 import { DashboardService } from './dashboard.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
