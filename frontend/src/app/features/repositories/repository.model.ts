@@ -16,3 +16,10 @@ export interface Repository {
   githubPushedAt: string | null;
   lastSyncedAt: string;
 }
+
+export interface RepositorySyncResult {
+  fetchedRepositories: number;
+  createdRepositories: number;
+  updatedRepositories: number;
+  synchronizedAt: string;
+}
