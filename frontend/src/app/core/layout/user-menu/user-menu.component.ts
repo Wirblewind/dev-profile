@@ -14,13 +14,13 @@ import { LoadingService } from "../../../shared/services/loading.service";
   styleUrl: './user-menu.component.css'
 })
 export class UserMenuComponent {
-    public authService = inject(AuthService);
-    public loadingService = inject(LoadingService);
+    private readonly authService = inject(AuthService);
+    private readonly loadingService = inject(LoadingService);
 
-    public user: Signal<User | null> = this.authService.user;
+    public readonly user: Signal<User | null> = this.authService.user;
 
-    public faGithub = faGithub;
-    public faUser = faUser;
+    public readonly faGithub = faGithub;
+    public readonly faUser = faUser;
 
     public loginWithGithub(): void {
         this.loadingService.showSpinner("Redirecting to Login...");
