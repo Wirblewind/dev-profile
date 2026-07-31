@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { RepositoryService } from './repository.service';
 
 @Component({
   selector: 'app-repositories',
@@ -7,4 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './repositories.component.css'
 })
 export class RepositoriesComponent {
+  
+  // private readonly repositoryService = inject(RepositoryService);
+  
+  // public ngOnInit(): void {
+  // }
+
 }
