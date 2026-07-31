@@ -8,12 +8,12 @@
         role="button"
         class="btn btn-ghost btn-circle avatar"
         >
-        <div class="w-10 rounded-full">
-            <img
-            [src]="user.avatarUrl"
-            [alt]="user.login"
-            />
-        </div>
+            <div class="w-10 rounded-full">
+                <img
+                [src]="user.avatarUrl"
+                [alt]="user.login"
+                />
+            </div>
         </div>
 
         <ul
@@ -38,26 +38,13 @@
         </ul>
 
     } @else {
-        <div
-        tabindex="0"
-        role="button"
-        class="btn btn-ghost btn-circle"
+        <button
+        type="button"
+        class="btn btn-primary btn-sm sm:btn-md"
+        (click)="loginWithGithub()"
         >
-            <fa-icon [icon]="faUser"></fa-icon>
-        </div>
-
-        <ul
-        tabindex="-1"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-        >
-        <li>
-            <button
-            (click)="loginWithGithub()"
-            >
-                <fa-icon [icon]="faGithub"></fa-icon>
-                Login with GitHub
-            </button>
-        </li>
-        </ul>
+            <fa-icon [icon]="faGithub" class="text-lg"></fa-icon>
+            Login with GitHub
+        </button>
     }
 </div>
