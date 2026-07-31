@@ -6,6 +6,7 @@ import com.example.backend.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -33,12 +34,14 @@ public class DashboardService {
                 .sum();
 
         List<LanguageSummary> topLanguages = determineTopLanguages(repositories);
+        List<RecentRepositorySummary> recentRepositories = determineRecentRepositories(repositories);
 
         return new DashboardResponse(
                 repositories.size(),
                 totalStars,
                 totalForks,
-                topLanguages
+                topLanguages,
+                recentRepositories
         );
     }
 
@@ -61,5 +64,27 @@ public class DashboardService {
                 .limit(5)
                 .map(entry -> new LanguageSummary(entry.getKey(), entry.getValue()))
                 .toList();
+    }
+
+    private List<RecentRepositorySummary> determineRecentRepositories(List<Repository> repositories) {
+        return repositories.stream()
+                .filter(repository -> repository.getGithubUpdatedAt() != null)
+                .sorted(Comparator.comparing(Repository::getGithubUpdatedAt).reversed())
+                .limit(6)
+                .map(this::toRecentRepositorySummary)
+                .toList();
+    }
+
+    private RecentRepositorySummary toRecentRepositorySummary(Repository repository) {
+        return new RecentRepositorySummary(
+                repository.getId(),
+                repository.getName(),
+                repository.getFullName(),
+                repository.getHtmlUrl(),
+                repository.getPrimaryLanguage(),
+                repository.getStars(),
+                repository.getForks(),
+                repository.getGithubUpdatedAt()
+        );
     }
 }
