@@ -1,0 +1,20 @@
+<a
+  class="badge badge-lg h-auto gap-2 px-4 py-3 text-base-content no-underline transition hover:border-primary hover:bg-primary/10"
+  [href]="url()"
+  target="_blank"
+  rel="noopener noreferrer"
+  [attr.aria-label]="'Visit the official ' + name() + ' website'"
+>
+  @if (icon()) {
+    <fa-icon [icon]="icon()!" class="text-lg"></fa-icon>
+  } @else if (imageUrl()) {
+    <img
+      class="size-5 object-contain"
+      [src]="imageUrl()!"
+      alt=""
+      aria-hidden="true"
+    >
+  }
+
+  {{ name() }}
+</a>

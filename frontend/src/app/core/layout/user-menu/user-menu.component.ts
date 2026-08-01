@@ -25,8 +25,7 @@ export class UserMenuComponent {
     public loginWithGithub(): void {
         this.loadingService.showSpinner("Redirecting to Login...");
 
-        window.location.href =
-            `${environment.apiUrl}/oauth2/authorization/github`;
+        this.authService.loginWithGitHub();
     }
 
     public logout(): void {

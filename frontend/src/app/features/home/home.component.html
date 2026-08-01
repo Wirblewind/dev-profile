@@ -1,5 +1,263 @@
-@if (user(); as user) {
-  <h2>Welcome back, {{ user.login }}!</h2>
-} @else {
-  <h2>Welcome to DevProfile! Login to proceed!</h2>
-}
+<main>
+  <section class="bg-base-100">
+    <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+      <div>
+        <div class="badge badge-primary badge-outline gap-2">
+          GitHub-powered developer profiles
+        </div>
+
+        <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+          Turn your repositories into a clear
+          <span class="text-primary">developer profile.</span>
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-base-content/70">
+          DevProfile synchronizes your GitHub repositories and transforms them
+          into an overview of your projects, technologies and recent development activity.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          @if (user()) {
+            <a class="btn btn-primary" routerLink="/dashboard">
+              Open dashboard
+            </a>
+
+            <a class="btn btn-outline" routerLink="/repositories">
+              View repositories
+            </a>
+          } @else {
+            <button type="button" class="btn btn-primary" (click)="loginWithGitHub()">
+              <fa-icon [icon]="faGithub"></fa-icon>
+              Login with GitHub
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              (click)="scrollToHowItWorks()"
+            >
+              How it works
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="rounded-box border border-base-300 bg-base-100 p-5 shadow-xl">
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-primary">
+              Example overview
+            </p>
+
+            <h2 class="mt-1 text-2xl font-bold">
+              Developer dashboard
+            </h2>
+          </div>
+
+          <span class="badge badge-outline">
+            Preview
+          </span>
+        </div>
+
+        <app-dashboard-stats
+          [dashboard]="demoDashboard"
+          [compact]="true"
+        ></app-dashboard-stats>
+
+        <div class="mt-4 grid items-stretch gap-4 xl:grid-cols-2">
+          <app-language-distribution
+            class="block h-full"
+            [languages]="previewLanguages"
+            [compact]="true"
+          ></app-language-distribution>
+
+          <app-recent-repositories
+            class="block h-full"
+            [repositories]="previewRepositories"
+            [compact]="true"
+          ></app-recent-repositories>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold">
+          Understand your GitHub activity at a glance
+        </h2>
+
+        <p class="mt-4 text-base-content/70">
+          Bring your repository information together and turn it into useful developer insights.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <div class="flex size-12 items-center justify-center rounded-box bg-primary/10 text-xl text-primary">
+              <fa-icon [icon]="faRotate"></fa-icon>
+            </div>
+
+            <h3 class="card-title mt-3">
+              Synchronize your repositories
+            </h3>
+
+            <p class="text-base-content/70">
+              Import your public and private GitHub repositories and keep their information up to date.
+            </p>
+          </div>
+        </article>
+
+        <article class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <div class="flex size-12 items-center justify-center rounded-box bg-secondary/10 text-xl text-secondary">
+              <fa-icon [icon]="faChartColumn"></fa-icon>
+            </div>
+
+            <h3 class="card-title mt-3">
+              Discover your technology focus
+            </h3>
+
+            <p class="text-base-content/70">
+              Explore your most common programming languages, repository count, stars and forks.
+            </p>
+          </div>
+        </article>
+
+        <article class="card border border-base-300 bg-base-100 shadow-sm">
+          <div class="card-body">
+            <div class="flex size-12 items-center justify-center rounded-box bg-accent/10 text-xl text-accent">
+              <fa-icon [icon]="faClock"></fa-icon>
+            </div>
+
+            <h3 class="card-title mt-3">
+              Highlight recent work
+            </h3>
+
+            <p class="text-base-content/70">
+              Quickly find your recently updated projects and open them directly on GitHub.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="bg-base-100 scroll-mt-20">
+    <div class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold">
+          How DevProfile works
+        </h2>
+
+        <p class="mt-4 text-base-content/70">
+          From GitHub login to developer insights in three simple steps.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="rounded-box border border-base-300 p-6">
+          <span class="flex size-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-content">
+            1
+          </span>
+
+          <h3 class="mt-5 text-xl font-semibold">
+            Connect GitHub
+          </h3>
+
+          <p class="mt-2 text-base-content/70">
+            Log in securely using GitHub OAuth and authorize DevProfile to access your repositories.
+          </p>
+        </article>
+
+        <article class="rounded-box border border-base-300 p-6">
+          <span class="flex size-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-content">
+            2
+          </span>
+
+          <h3 class="mt-5 text-xl font-semibold">
+            Synchronize repositories
+          </h3>
+
+          <p class="mt-2 text-base-content/70">
+            DevProfile fetches your repository metadata and stores the latest project information.
+          </p>
+        </article>
+
+        <article class="rounded-box border border-base-300 p-6">
+          <span class="flex size-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-content">
+            3
+          </span>
+
+          <h3 class="mt-5 text-xl font-semibold">
+            Explore your profile
+          </h3>
+
+          <p class="mt-2 text-base-content/70">
+            Use the dashboard and repository page to explore your technologies and recent projects.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold">
+          Built as a full-stack development project
+        </h2>
+
+        <p class="mt-4 text-base-content/70">
+          DevProfile combines a modern Angular frontend with a Spring Boot backend and GitHub integration.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        @for (technology of technologies; track technology.name) {
+          <app-technology-badge
+            [name]="technology.name"
+            [url]="technology.url"
+            [icon]="technology.icon ?? null"
+            [imageUrl]="technology.imageUrl ?? null"
+          ></app-technology-badge>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-base-100">
+    <div class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="rounded-box bg-primary px-6 py-10 text-primary-content shadow-lg sm:px-10">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="text-3xl font-bold">
+              Ready to explore your repositories?
+            </h2>
+
+            <p class="mt-3 max-w-2xl text-primary-content/80">
+              Connect your GitHub account and turn your repository data into a useful developer overview.
+            </p>
+          </div>
+
+          @if (user()) {
+            <a class="btn bg-base-100 text-base-content hover:bg-base-200" routerLink="/dashboard">
+              Open dashboard
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="btn bg-base-100 text-base-content hover:bg-base-200"
+              (click)="loginWithGitHub()"
+            >
+              <fa-icon [icon]="faGithub"></fa-icon>
+              Login with GitHub
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
