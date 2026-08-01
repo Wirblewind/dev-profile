@@ -1,0 +1,49 @@
+<section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+  <article class="stats border border-base-300 bg-base-100 shadow-sm">
+    <div class="stat">
+      <div class="stat-title">
+        Repositories
+      </div>
+
+      <div class="stat-value text-primary" [class.text-3xl]="compact()">
+        {{ dashboard().repositoryCount }}
+      </div>
+
+      <div class="stat-desc">
+        Synced repos
+      </div>
+    </div>
+  </article>
+
+  <article class="stats border border-base-300 bg-base-100 shadow-sm">
+    <div class="stat">
+      <div class="stat-title">
+        Stars
+      </div>
+
+      <div class="stat-value text-secondary" [class.text-3xl]="compact()">
+        {{ dashboard().totalStars }}
+      </div>
+
+      <div class="stat-desc">
+        Across all repos
+      </div>
+    </div>
+  </article>
+
+  <article class="stats border border-base-300 bg-base-100 shadow-sm">
+    <div class="stat">
+      <div class="stat-title">
+        Forks
+      </div>
+
+      <div class="stat-value text-accent" [class.text-3xl]="compact()">
+        {{ dashboard().totalForks }}
+      </div>
+
+      <div class="stat-desc">
+        Across all repos
+      </div>
+    </div>
+  </article>
+</section>

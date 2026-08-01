@@ -1,13 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 
-import { DashboardSummary } from './dashboard.model';
+import { DashboardSummary } from '../../shared/models/dashboard.model';
 import { DashboardService } from './dashboard.service';
-import { DatePipe } from '@angular/common';
+import { RecentRepositoriesComponent } from '../../shared/components/recent-repositories/recent-repositories.component';
+import { LanguageDistributionComponent } from '../../shared/components/language-distribution/language-distribution.component';
+import { DashboardStatsComponent } from '../../shared/components/dashboard-stats/dashboard-stats.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe],
+  imports: [DashboardStatsComponent, LanguageDistributionComponent, RecentRepositoriesComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

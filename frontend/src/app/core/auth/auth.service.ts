@@ -38,6 +38,10 @@ export class AuthService {
       );
   }
 
+  public loginWithGitHub(): void {
+    window.location.href = `${environment.apiUrl}/oauth2/authorization/github`;
+  }
+
   public logout(): Observable<void> {
     return this.http.post<void>(`${environment.apiUrl}/auth/logout`, {}, { withCredentials: true })
       .pipe(

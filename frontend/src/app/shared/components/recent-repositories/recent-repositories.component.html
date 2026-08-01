@@ -1,0 +1,92 @@
+<section class="flex h-full flex-col">
+  <div class="mb-4">
+    <h2 [class.text-2xl]="!compact()" [class.font-bold]="!compact()" [class.font-semibold]="compact()">
+      Recently updated repositories
+    </h2>
+
+    @if (!compact()) {
+      <p class="mt-1 text-base-content/70">
+        Your six most recently updated GitHub repositories.
+      </p>
+    }
+  </div>
+
+  @if (repositories().length === 0) {
+    <div class="rounded-box border border-base-300 bg-base-100 p-8 text-center shadow-sm">
+      <p class="text-base-content/70">
+        No recently updated repositories are available.
+      </p>
+    </div>
+  } @else if (compact()) {
+    <div class="grid flex-1 grid-rows-3 gap-3">
+      @for (repository of repositories(); track repository.id) {
+        <a
+            class="flex h-full items-center rounded-box border border-base-300 bg-base-100 p-3 text-base-content transition hover:border-primary/40 hover:bg-base-200"
+            [href]="repository.htmlUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="truncate font-medium">
+                {{ repository.name }}
+              </p>
+
+              <p class="truncate text-sm text-base-content/60">
+                {{ repository.primaryLanguage || 'No language' }}
+              </p>
+            </div>
+
+            <span class="shrink-0 text-xs text-base-content/60">
+              {{ repository.githubUpdatedAt | date:'mediumDate' }}
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      @for (repository of repositories(); track repository.id) {
+        <a
+          class="card group cursor-pointer border border-base-300 bg-base-100 text-base-content no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+          [href]="repository.htmlUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Open ' + repository.fullName + ' on GitHub'"
+        >
+          <div class="card-body">
+            <div class="min-w-0">
+              <h3 class="card-title block truncate transition-colors group-hover:text-primary">
+                {{ repository.name }}
+              </h3>
+
+              <p class="mt-1 truncate text-sm text-base-content/60">
+                {{ repository.fullName }}
+              </p>
+            </div>
+
+            <div class="mt-auto flex flex-wrap items-center gap-2 pt-3">
+              @if (repository.primaryLanguage) {
+                <span class="badge badge-primary badge-outline">
+                  {{ repository.primaryLanguage }}
+                </span>
+              }
+
+              <span class="badge badge-ghost">
+                Stars: {{ repository.stars }}
+              </span>
+
+              <span class="badge badge-ghost">
+                Forks: {{ repository.forks }}
+              </span>
+            </div>
+
+            <p class="text-sm text-base-content/60">
+              Updated {{ repository.githubUpdatedAt | date:'mediumDate' }}
+            </p>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>
