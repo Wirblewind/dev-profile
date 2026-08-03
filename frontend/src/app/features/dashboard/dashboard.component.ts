@@ -3,17 +3,17 @@ import { finalize } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { DashboardStatsComponent } from '../../shared/components/dashboard-stats/dashboard-stats.component';
-import { DemoModeNoticeComponent } from '../../shared/components/demo-mode-notice/demo-mode-notice.component';
 import { LanguageDistributionComponent } from '../../shared/components/language-distribution/language-distribution.component';
 import { RecentRepositoriesComponent } from '../../shared/components/recent-repositories/recent-repositories.component';
 import { DEMO_DASHBOARD } from '../../shared/demo/dashboard-demo.data';
 import { DashboardSummary } from '../../shared/models/dashboard.model';
 import { LoadingService } from '../../shared/services/loading.service';
 import { DashboardService } from './dashboard.service';
+import { DismissibleAlertComponent } from "../../shared/components/dismissible-alert/dismissible-alert.component";
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DashboardStatsComponent, LanguageDistributionComponent, RecentRepositoriesComponent, DemoModeNoticeComponent],
+  imports: [DashboardStatsComponent, LanguageDistributionComponent, RecentRepositoriesComponent, DismissibleAlertComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

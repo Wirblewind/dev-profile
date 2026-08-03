@@ -1,5 +1,5 @@
 <div
-  class="alert mb-6"
+  class="alert mb-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
   [class.alert-success]="variant() === 'success'"
   [class.alert-error]="variant() === 'error'"
   [class.alert-info]="variant() === 'info'"
@@ -7,24 +7,17 @@
   [attr.role]="variant() === 'error' ? 'alert' : 'status'"
   [attr.aria-live]="variant() === 'error' ? 'assertive' : 'polite'"
 >
-  <span class="min-w-0">
-    {{ message() }}
-  </span>
+  <span class="min-w-0 break-words">{{ message() }}</span>
 
-  <div class="ml-auto flex shrink-0 items-center gap-2">
-    @if (actionLabel()) {
-      <button type="button" class="btn btn-sm" (click)="action.emit()">
-        {{ actionLabel() }}
-      </button>
-    }
+  @if (actionLabel() || dismissible()) {
+    <div class="flex w-full shrink-0 items-center gap-2 sm:ml-auto sm:w-auto">
+      @if (actionLabel()) {
+        <button type="button" class="btn btn-sm flex-1 sm:flex-none" (click)="action.emit()">{{ actionLabel() }}</button>
+      }
 
-    <button
-      type="button"
-      class="btn btn-ghost btn-sm btn-circle"
-      [attr.aria-label]="dismissLabel()"
-      (click)="dismissed.emit()"
-    >
-      ✕
-    </button>
-  </div>
+      @if (dismissible()) {
+        <button type="button" class="btn btn-ghost btn-sm btn-circle shrink-0" [attr.aria-label]="dismissLabel()" (click)="dismissed.emit()">✕</button>
+      }
+    </div>
+  }
 </div>
