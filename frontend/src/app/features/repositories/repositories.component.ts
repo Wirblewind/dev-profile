@@ -3,7 +3,6 @@ import { finalize, map, switchMap } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { DismissibleAlertComponent } from '../../shared/components/dismissible-alert/dismissible-alert.component';
-import { DemoModeNoticeComponent } from '../../shared/components/demo-mode-notice/demo-mode-notice.component';
 import { LoadingService } from '../../shared/services/loading.service';
 import { Repository } from './repository.model';
 import { RepositoryService } from './repository.service';
@@ -11,7 +10,7 @@ import { DEMO_REPOSITORIES } from '../../shared/demo/repository-demo.data';
 
 @Component({
   selector: 'app-repositories',
-  imports: [DismissibleAlertComponent, DemoModeNoticeComponent],
+  imports: [DismissibleAlertComponent],
   templateUrl: './repositories.component.html',
   styleUrl: './repositories.component.css'
 })

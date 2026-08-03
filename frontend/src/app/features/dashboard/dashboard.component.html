@@ -20,10 +20,13 @@
   </header>
 
   @if (!isLoggedIn()) {
-    <app-demo-mode-notice
-      message="You are viewing an example developer dashboard. Log in with GitHub to see insights generated from your own repositories."
-      (login)="loginWithGitHub()"
-    ></app-demo-mode-notice>
+    <app-dismissible-alert
+      variant="info"
+      message="You are viewing sample repositories. Log in with GitHub to synchronize and explore your own repositories."
+      actionLabel="Login with GitHub"
+      [dismissible]="false"
+      (action)="loginWithGitHub()"
+    ></app-dismissible-alert>
   }
 
   @if (loading()) {

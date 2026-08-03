@@ -12,6 +12,7 @@ export class DismissibleAlertComponent {
   public readonly message = input.required<string>();
   public readonly variant = input<AlertVariant>('info');
   public readonly actionLabel = input<string | null>(null);
+  public readonly dismissible = input(true);
   public readonly dismissLabel = input('Dismiss message');
 
   public readonly action = output<void>();
