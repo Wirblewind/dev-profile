@@ -2,13 +2,16 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { finalize, map, switchMap } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { DismissibleAlertComponent } from '../../shared/components/dismissible-alert/dismissible-alert.component';
+import { DemoModeNoticeComponent } from '../../shared/components/demo-mode-notice/demo-mode-notice.component';
+import { LoadingService } from '../../shared/services/loading.service';
 import { Repository } from './repository.model';
 import { RepositoryService } from './repository.service';
-import { DismissibleAlertComponent } from '../../shared/components/dismissible-alert/dismissible-alert.component';
+import { DEMO_REPOSITORIES } from '../../shared/demo/repository-demo.data';
 
 @Component({
   selector: 'app-repositories',
-  imports: [DismissibleAlertComponent],
+  imports: [DismissibleAlertComponent, DemoModeNoticeComponent],
   templateUrl: './repositories.component.html',
   styleUrl: './repositories.component.css'
 })
@@ -16,15 +19,17 @@ export class RepositoriesComponent implements OnInit {
 
   private readonly repositoryService = inject(RepositoryService);
   private readonly authService = inject(AuthService);
+  private readonly loadingService = inject(LoadingService);
 
   private readonly repositoriesSignal = signal<Repository[]>([]);
-  public readonly repositories = this.repositoriesSignal.asReadonly();
+  public readonly isLoggedIn = computed(() => this.authService.user() !== null);
+  public readonly repositories = computed(() => this.isLoggedIn() ? this.repositoriesSignal() : DEMO_REPOSITORIES);
 
   private readonly loadingSignal = signal(true);
-  public readonly loading = this.loadingSignal.asReadonly();
+  public readonly loading = computed(() => this.isLoggedIn() && this.loadingSignal());
 
   private readonly errorMessageSignal = signal<string | null>(null);
-  public readonly errorMessage = this.errorMessageSignal.asReadonly();
+  public readonly errorMessage = computed(() => this.isLoggedIn() ? this.errorMessageSignal() : null);
 
   private readonly syncingSignal = signal(false);
   public readonly syncing = this.syncingSignal.asReadonly();
@@ -35,13 +40,17 @@ export class RepositoriesComponent implements OnInit {
   private readonly syncErrorMessageSignal = signal<string | null>(null);
   public readonly syncErrorMessage = this.syncErrorMessageSignal.asReadonly();
 
-  public readonly isLoggedIn = computed(() => this.authService.user() !== null);
-
   public ngOnInit(): void {
-    this.loadRepositories();
+    if (this.isLoggedIn()) {
+      this.loadRepositories();
+    }
   }
 
   public loadRepositories(): void {
+    if (!this.isLoggedIn()) {
+      return;
+    }
+
     this.loadingSignal.set(true);
     this.errorMessageSignal.set(null);
 
@@ -60,7 +69,7 @@ export class RepositoriesComponent implements OnInit {
   }
 
   public synchronizeRepositories(): void {
-    if (this.syncing()) {
+    if (!this.isLoggedIn() || this.syncing()) {
       return;
     }
 
@@ -94,6 +103,11 @@ export class RepositoriesComponent implements OnInit {
           this.syncErrorMessageSignal.set('The repositories could not be synchronized. Please try again.');
         }
       });
+  }
+
+  public loginWithGitHub(): void {
+    this.loadingService.showSpinner('Redirecting to Login...');
+    this.authService.loginWithGitHub();
   }
 
   public dismissSyncMessage(): void {
