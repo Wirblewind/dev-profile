@@ -50,13 +50,10 @@ public class Repository {
     @Column(nullable = false)
     private boolean archived;
 
-    @Column(nullable = false)
     private Instant githubCreatedAt;
 
-    @Column(nullable = false)
     private Instant githubUpdatedAt;
 
-    @Column(nullable = false)
     private Instant githubPushedAt;
 
     @Column(nullable = false)
